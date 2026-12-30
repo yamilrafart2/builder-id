@@ -2,7 +2,7 @@
 
 Ficha técnica personal de **Yamil Arturo Rafart**, desarrollada únicamente con estándares web nativos (HTML semántico, CSS moderno y JavaScript) sin dependencias de ejecución, gestores de paquetes ni pasos de compilación.
 
-![Vista previa de Builder ID BLD-0043](./og-card.png)
+![Vista previa de Builder ID BLD-0043](./assets/og-card.png)
 
 ## Qué incluye
 
@@ -34,12 +34,14 @@ Las reglas completas de composición y tokens se encuentran en [`.agents/DESIGN.
 ├── index.html          # Documento semántico, metadatos Open Graph y JSON-LD
 ├── styles.css          # Tokens Grid System, retícula adaptable y hoja A4 (@media print)
 ├── app.js              # Respaldo de avatar, copia de correo, impresión y filtro ?tech=
-├── avatar.webp         # Foto optimizada para pantallas de alta densidad (320x320)
-├── avatar.jpeg         # Respaldo JPEG progresivo
-├── favicon.svg         # Monograma ortogonal YR
-├── og-card.png         # Tarjeta de vista previa social (1200x630)
+├── assets/
+│   ├── avatar.webp     # Foto optimizada para pantallas de alta densidad (320x320)
+│   ├── avatar.jpeg     # Respaldo JPEG progresivo
+│   ├── favicon.svg     # Monograma ortogonal YR
+│   └── og-card.png     # Tarjeta de vista previa social (1200x630)
 ├── AGENTS.md           # Reglas técnicas, visuales y de redacción del proyecto
-├── specs/              # Especificación funcional de la página
+├── specs/
+│   └── builder-id.md   # Especificación funcional de la página
 └── .agents/            # Definición del sistema de diseño y skill asociada
 ```
 

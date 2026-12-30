@@ -22,7 +22,7 @@ Construir una página web personal de una sola vista en español que presente a 
 La tarjeta de credencial muestra únicamente los datos esenciales de identidad y contacto directo:
 
 - **Builder ID:** `BLD-0043` (identificador ficticio mostrado con `JetBrains Mono`)
-- **Foto:** `./avatar.webp` con respaldo `./avatar.jpeg`
+- **Foto:** `./assets/avatar.webp` con respaldo `./assets/avatar.jpeg`
   - **Respaldo automático:** si la imagen no existe en el proyecto o falla al cargar, ocultar `<picture>` y `<img>` y mostrar un monograma técnico ortogonal con las iniciales `YR`.
 - **Nombre:** Yamil Arturo Rafart
 - **Rol principal:** Software Developer
