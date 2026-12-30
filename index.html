@@ -73,6 +73,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <script>
+    (() => {
+      let storedTheme = null;
+      try {
+        storedTheme = window.localStorage.getItem("builder-id-theme");
+      } catch {
+        // Ignorar si el almacenamiento local está restringido
+      }
+      const prefersDark =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const initialTheme =
+        storedTheme === "dark" || storedTheme === "light"
+          ? storedTheme
+          : prefersDark
+            ? "dark"
+            : "light";
+      document.documentElement.dataset.theme = initialTheme;
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+      if (metaThemeColor) {
+        metaThemeColor.setAttribute("content", initialTheme === "dark" ? "#09090B" : "#F4F4F5");
+      }
+    })();
+  </script>
   <script defer src="./app.js"></script>
 </head>
 <body>
@@ -178,6 +202,35 @@
           </div>
           <p id="copy-feedback" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
         </footer>
+
+        <div class="credential-theme no-print" role="group" aria-label="Tema de la interfaz">
+          <span class="spec-term">Tema</span>
+          <div class="theme-switch">
+            <button
+              class="theme-option"
+              type="button"
+              data-theme-option="light"
+              aria-pressed="true"
+            >
+              <svg class="theme-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="3.25" stroke="currentColor" stroke-width="1.5" />
+                <path d="M8 1.5V3.25M8 12.75V14.5M1.5 8H3.25M12.75 8H14.5M3.4 3.4L4.65 4.65M11.35 11.35L12.6 12.6M12.6 3.4L11.35 4.65M4.65 11.35L3.4 12.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+              </svg>
+              <span>Claro</span>
+            </button>
+            <button
+              class="theme-option"
+              type="button"
+              data-theme-option="dark"
+              aria-pressed="false"
+            >
+              <svg class="theme-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M13.25 10.15A5.75 5.75 0 0 1 5.85 2.75a5.75 5.75 0 1 0 7.4 7.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" />
+              </svg>
+              <span>Oscuro</span>
+            </button>
+          </div>
+        </div>
       </article>
     </aside>
 

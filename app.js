@@ -347,6 +347,90 @@
     }
   }
 
+  // Cambio entre modo claro y modo oscuro con persistencia local y respeto por preferencia del sistema
+  function initThemeSwitcher() {
+    const STORAGE_KEY = "builder-id-theme";
+    const themeButtons = Array.from(document.querySelectorAll("[data-theme-option]"));
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    const systemDarkQuery =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-color-scheme: dark)")
+        : null;
+
+    const readStoredTheme = () => {
+      try {
+        const value = window.localStorage.getItem(STORAGE_KEY);
+        return value === "dark" || value === "light" ? value : null;
+      } catch {
+        return null;
+      }
+    };
+
+    const saveStoredTheme = (theme) => {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, theme);
+      } catch {
+        // Ignorar si el almacenamiento local está restringido
+      }
+    };
+
+    const applyTheme = (theme, { persist = false } = {}) => {
+      const nextTheme = theme === "dark" ? "dark" : "light";
+      document.documentElement.dataset.theme = nextTheme;
+
+      if (metaThemeColor) {
+        metaThemeColor.setAttribute("content", nextTheme === "dark" ? "#09090B" : "#F4F4F5");
+      }
+
+      for (const button of themeButtons) {
+        const isSelected = button.dataset.themeOption === nextTheme;
+        button.setAttribute("aria-pressed", String(isSelected));
+      }
+
+      if (persist) {
+        saveStoredTheme(nextTheme);
+      }
+    };
+
+    const storedTheme = readStoredTheme();
+    const initialTheme =
+      storedTheme ||
+      (document.documentElement.dataset.theme === "dark" ||
+      document.documentElement.dataset.theme === "light"
+        ? document.documentElement.dataset.theme
+        : systemDarkQuery && systemDarkQuery.matches
+          ? "dark"
+          : "light");
+
+    applyTheme(initialTheme);
+
+    for (const button of themeButtons) {
+      button.addEventListener("click", () => {
+        const targetTheme = button.dataset.themeOption;
+        if (targetTheme !== "light" && targetTheme !== "dark") return;
+        applyTheme(targetTheme, { persist: true });
+      });
+    }
+
+    if (systemDarkQuery && typeof systemDarkQuery.addEventListener === "function") {
+      systemDarkQuery.addEventListener("change", (event) => {
+        if (!readStoredTheme()) {
+          applyTheme(event.matches ? "dark" : "light");
+        }
+      });
+    }
+
+    window.addEventListener("storage", (event) => {
+      if (
+        event.key === STORAGE_KEY &&
+        (event.newValue === "light" || event.newValue === "dark")
+      ) {
+        applyTheme(event.newValue);
+      }
+    });
+  }
+
+  initThemeSwitcher();
   initAvatarFallback();
   initCopyEmail();
   initPrintAction();

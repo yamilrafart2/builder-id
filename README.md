@@ -7,6 +7,7 @@ Ficha técnica personal de **Yamil Arturo Rafart**, desarrollada únicamente con
 ## Qué incluye
 
 - **Credencial Builder ID:** presenta identidad, formación académica, ubicación y canales de contacto directo (copia de correo al portapapeles con confirmación accesible, enlace `mailto:` y perfiles en GitHub y LinkedIn).
+- **Selector de modo claro y oscuro:** permite alternar en cualquier momento entre tema claro y tema oscuro desde la credencial, detectando automáticamente la preferencia del sistema (`prefers-color-scheme`) en la primera visita y guardando la elección en `localStorage` sin destellos al recargar.
 - **Filtro interactivo del stack (`?tech=`):** permite seleccionar cualquier tecnología desde el stack o desde el pie de un proyecto para resaltar coincidencias reales, relacionar categorías generales como `SQL` con motores relacionales específicos y compartir la URL filtrada. Soporta navegación con el historial del navegador y limpieza rápida con la tecla `Escape`.
 - **Impresión directa en una hoja A4 (`@media print`):** adapta automáticamente la maquetación a formato horizontal de ficha técnica, oculta botones exclusivos de pantalla y muestra las direcciones web completas en texto legible.
 - **Accesibilidad y rendimiento:** incluye enlace para saltar al contenido principal, indicadores `:focus-visible` de alto contraste, región `aria-live` dedicada, respeto por `prefers-reduced-motion`, retrato en formato WebP con respaldo JPEG y metadatos Open Graph junto con JSON-LD (`ProfilePage` y `Person`).
@@ -33,7 +34,7 @@ Las reglas completas de composición y tokens se encuentran en [`.agents/DESIGN.
 .
 ├── index.html          # Documento semántico, metadatos Open Graph y JSON-LD
 ├── styles.css          # Tokens Grid System, retícula adaptable y hoja A4 (@media print)
-├── app.js              # Respaldo de avatar, copia de correo, impresión y filtro ?tech=
+├── app.js              # Tema claro/oscuro, respaldo de avatar, copia de correo, impresión y filtro ?tech=
 ├── assets/
 │   ├── avatar.webp     # Foto optimizada para pantallas de alta densidad (320x320)
 │   ├── avatar.jpeg     # Respaldo JPEG progresivo
