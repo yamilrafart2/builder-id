@@ -7,6 +7,7 @@
     if (!avatarImg || !avatarFallback) return;
 
     const avatarContainer = avatarImg.closest("picture") || avatarImg;
+    let triedDirectSrc = false;
 
     const showFallback = () => {
       avatarContainer.hidden = true;
@@ -20,17 +21,32 @@
       avatarFallback.hidden = true;
     };
 
-    avatarImg.addEventListener("error", showFallback);
+    const handleAvatarError = () => {
+      if (!triedDirectSrc && avatarContainer.tagName === "PICTURE") {
+        const sources = avatarContainer.querySelectorAll("source");
+        if (sources.length > 0) {
+          triedDirectSrc = true;
+          for (const source of sources) {
+            source.remove();
+          }
+          avatarImg.src = avatarImg.getAttribute("src") || "";
+          return;
+        }
+      }
+      showFallback();
+    };
+
+    avatarImg.addEventListener("error", handleAvatarError);
     avatarImg.addEventListener("load", () => {
       if (avatarImg.naturalWidth > 0) {
         showImage();
       } else {
-        showFallback();
+        handleAvatarError();
       }
     });
 
     if (avatarImg.complete && avatarImg.naturalWidth === 0) {
-      showFallback();
+      handleAvatarError();
     }
   }
 

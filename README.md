@@ -2,6 +2,8 @@
 
 Ficha técnica personal de **Yamil Arturo Rafart**, desarrollada únicamente con estándares web nativos (HTML semántico, CSS moderno y JavaScript) sin dependencias de ejecución, gestores de paquetes ni pasos de compilación.
 
+**Sitio en línea:** [yamilrafart2.github.io/builder-id](https://yamilrafart2.github.io/builder-id/)
+
 ![Vista previa de Builder ID BLD-0043](./assets/og-card.png)
 
 ## Qué incluye
